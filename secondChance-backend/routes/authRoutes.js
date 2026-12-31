@@ -15,6 +15,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'secretkey';
 router.post('/register', async (req, res) => {
     try {
         // Task 1: Connect to `secondChance` in MongoDB through `connectToDatabase` in `db.js`.
+        console.log(connectToDatabase)
         const db = await connectToDatabase();
 
         // Task 2: Access MongoDB `users` collection
@@ -55,6 +56,7 @@ router.post('/register', async (req, res) => {
         const email = req.body.email;
         return res.status(201).json({ authtoken, email });
     } catch (e) {
+        console.error('REGISTER ERROR:', e);
         logger.error(e);
         return res.status(500).send('Internal server error');
     }
